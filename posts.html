@@ -23,7 +23,7 @@
 	<script nomodule src="fetch-polyfill.js"></script>
 	<script nomodule src="url-polyfill.js"></script>
 
-	<script src="scripts/furzona-core.js?v=681645021e" defer></script>
+	<script src="scripts/furzona-core.js?v=c5709bb0dd" defer></script>
 	<script src="scripts/preload.js?v=400e153731"></script>
 
 	<script>document.addEventListener("DOMContentLoaded",function(){(function(){let e=new URLSearchParams(window.location.search),t=e.get(`id`),n=document.getElementById(`posts-list`),r=document.getElementById(`posts-header`),i=document.getElementById(`posts-owner-avatar`),a=document.getElementById(`posts-owner-name`),o=document.getElementById(`page-title`);if(t&&r&&i&&a){let n=e.get(`avatar`),s=e.get(`username`);n&&(i.src=n),i.alt=s||`Owner avatar`,a.textContent=s?`${s}'s posts`:`Posts`,r.hidden=!1,r.style.cursor=`pointer`,r.onclick=()=>{window.registerVT({avatar:[i,t],name:[a,t]}),window.openProfile({id:t,username:s,avatar:n,banner:e.get(`banner`)})},o&&(o.textContent=s?`${s}'s posts`:`Posts`)}if(n instanceof HTMLUListElement){let e=new FurzonaPostListView({list:n,loadPosts:t?e=>furzona.getUserPosts(t,e):e=>furzona.getPosts(e),emptyText:t?`No posts from this user yet.`:`No posts yet.`});window.feed=e,e.start()}})();});</script>

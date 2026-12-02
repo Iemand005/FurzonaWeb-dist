@@ -69,6 +69,7 @@ function TabScroller(parent, hasButtons) {
 	if (parent) parent.appendChild(this.container);
 
 	this.currentTab = -1;
+	this.hashSyncEnabled = false;
 	this.setupScollHandler();
 }
 
@@ -98,6 +99,17 @@ TabScroller.prototype.addTab = function(content, title, onActivate) {
 	if (this.tabs.length === 1) this.activateTab(0, false);
 };
 
+TabScroller.prototype.restoreFromHash = function() {
+	var hash = window.location.hash.slice(1);
+	var index = this.tabs.findIndex(tab => tab.content.id === hash);
+	if (index >= 0) {
+		this.activateTab(index, false, false);
+		this.element.scrollLeft = index * this.element.clientWidth;
+	}
+	this.hashSyncEnabled = true;
+	return index >= 0;
+};
+
 TabScroller.prototype.setupScollHandler = function() {
 	var self = this;
 	this.element.addEventListener("scroll", function() {
@@ -108,8 +120,8 @@ TabScroller.prototype.setupScollHandler = function() {
 	}, { passive: true });
 };
 
-/** @param {number} index @param {boolean} [scrollToTab] */
-TabScroller.prototype.activateTab = function(index, scrollToTab) {
+/** @param {number} index @param {boolean} [scrollToTab] @param {boolean} [updateHash] */
+TabScroller.prototype.activateTab = function(index, scrollToTab, updateHash) {
 	var tab = this.tabs[index];
 	if (!tab) return;
 
@@ -122,6 +134,12 @@ TabScroller.prototype.activateTab = function(index, scrollToTab) {
 		item.button.setAttribute("aria-selected", String(active));
 		item.button.tabIndex = active ? 0 : -1;
 	});
+
+	if (this.hashSyncEnabled && updateHash !== false && window.location.hash !== `#${tab.content.id}`) {
+		var url = new URL(window.location.href);
+		url.hash = tab.content.id;
+		window.history.replaceState(window.history.state, "", url);
+	}
 
 	if (scrollToTab) {
 		this.element.scrollTo({

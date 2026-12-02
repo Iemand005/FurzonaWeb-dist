@@ -23,12 +23,12 @@ html, body {
 
 /* -------- Colors: dark (default) -------- */
 html, body { background-color: #16181D; }
-html, body, button, input, select { color: #f3f6fb; }
+html, body, button, input, select, textarea { color: #f3f6fb; }
 
 button, a, .profile-row .pfp, .avatar { background: #2d3240; }
 button:disabled, button:disabled:hover { background: #22262f; color: #7a8094; }
 
-header, button, a, .stat, .banner, .avatar, .comment, input, .card, #post-comments {
+header, button, a, .stat, .banner, .avatar, .comment, input, textarea, .card, #post-comments {
 	border: 1px solid rgba(255,255,255,.08);
 }
 
@@ -71,8 +71,8 @@ html, body, * {
 /* -------- Colors: light -------- */
 @media (prefers-color-scheme: light) {
 	html, body { background-color: #ffffff; }
-	html, body, button, select { color: #1c1e21; }
-	body input, body select { color: #1c1e21; border: 1px solid #d0d3da; }
+	html, body, button, input, select, textarea { color: #1c1e21; }
+	body input, body select, body textarea { border: 1px solid #d0d3da; }
 
 	button, a.login-link, .profile-row .pfp, .avatar, .comment .pfp, #post-media img { background: #e4e6eb; }
 	button:hover, a.login-link:hover { background: #d0d3da; }
