@@ -1,1 +1,1 @@
-const e=document.getElementById(`posts-list`);if(e instanceof HTMLUListElement){let t=new FurzonaPostListView({list:e,loadPosts:e=>furzona.getPosts(e),persistKey:`furzona-feed-v1`,restoreOnBack:!0,emptyText:`No posts yet.`});window.feed=t,t.start()}
+(function(){let e=document.getElementById(`posts-list`);if(e instanceof HTMLUListElement){let t=new FurzonaPostListView({list:e,loadPosts:e=>furzona.getPosts(e),persistKey:`furzona-feed-v1`,restoreOnBack:!0,emptyText:`No posts yet.`});window.feed=t,t.start()}})();

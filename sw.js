@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-cache-8b3bf546d3';
+const CACHE_NAME = 'app-cache-b8d12625e4';
 const MEDIA_CACHE_NAME = 'media-cache-v1';
 const ASSETS = [
 	'./',
@@ -12,15 +12,15 @@ const ASSETS = [
 	'./style.css',
 	'./manifest.json',
 	'./hta-localstorage.js',
-	'./scripts/furzona-core.js?v=faf4f5bee7',
-	'./scripts/index.js?v=fe14812179',
-	'./scripts/posts.js?v=55555c003a',
-	'./scripts/post.js?v=6a9de883ce',
-	'./scripts/profile.js?v=9e0e149a01',
-	'./scripts/search.js?v=6810263c85',
-	'./scripts/login.js?v=33e4367d2b',
-	'./scripts/create-post.js?v=fe6edbb100',
-	'./scripts/preload.js?v=0e63405fb1',
+	'./scripts/furzona-core.js?v=1d1fc14e75',
+	'./scripts/index.js?v=7b3b7756db',
+	'./scripts/posts.js?v=f6f24e9c5f',
+	'./scripts/post.js?v=c9c3cc7c4a',
+	'./scripts/profile.js?v=d5c89ebb0b',
+	'./scripts/search.js?v=30df7945f2',
+	'./scripts/login.js?v=8c207b1fc5',
+	'./scripts/create-post.js?v=077701f476',
+	'./scripts/preload.js?v=400e153731',
 	'./ScrollTabs/ScrollTabs.js',
 	'./ScrollTabs/scroll-tabs.css',
 	'./assets/arrow-left.svg',
