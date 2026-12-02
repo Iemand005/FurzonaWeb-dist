@@ -1,0 +1,122 @@
+const CACHE_NAME = 'app-cache-8b3bf546d3';
+const MEDIA_CACHE_NAME = 'media-cache-v1';
+const ASSETS = [
+	'./',
+	'./index.html',
+	'./posts.html',
+	'./post.html',
+	'./profile.html',
+	'./search.html',
+	'./login.html',
+	'./create-post.html',
+	'./style.css',
+	'./manifest.json',
+	'./hta-localstorage.js',
+	'./scripts/furzona-core.js?v=faf4f5bee7',
+	'./scripts/index.js?v=fe14812179',
+	'./scripts/posts.js?v=55555c003a',
+	'./scripts/post.js?v=6a9de883ce',
+	'./scripts/profile.js?v=9e0e149a01',
+	'./scripts/search.js?v=6810263c85',
+	'./scripts/login.js?v=33e4367d2b',
+	'./scripts/create-post.js?v=fe6edbb100',
+	'./scripts/preload.js?v=0e63405fb1',
+	'./ScrollTabs/ScrollTabs.js',
+	'./ScrollTabs/scroll-tabs.css',
+	'./assets/arrow-left.svg',
+	'./assets/arrow-right.svg',
+	'./assets/heart-liked.svg',
+	'./assets/heart.svg',
+	'./assets/home.svg',
+	'./assets/Logo-192.png',
+	'./assets/Logo.png',
+	'./assets/menu.svg',
+	'./assets/profile_default.png',
+	'./assets/search.svg'
+];
+
+const LONG_TTL = 'public, max-age=31536000, immutable';
+
+const isCacheable = (response) => response.ok || response.type === 'opaque';
+
+self.addEventListener('install', event => {
+	event.waitUntil((async () => {
+		const cache = await caches.open(CACHE_NAME);
+		for (const asset of ASSETS) {
+			try {
+				await cache.add(asset);
+			} catch (error) {
+				console.warn('Skipping cached asset:', asset, error);
+			}
+		}
+		await self.skipWaiting();
+	}));
+});
+
+self.addEventListener('activate', event => {
+	event.waitUntil((async () => {
+		const keys = await caches.keys();
+		await Promise.all(keys.filter(key => key !== CACHE_NAME && key !== MEDIA_CACHE_NAME).map(key => caches.delete(key)));
+		await self.clients.claim();
+	}));
+});
+
+const withLongTTL = (response) => {
+	const headers = new Headers(response.headers);
+	if (!headers.has('Cache-Control')) headers.set('Cache-Control', LONG_TTL);
+	return new Response(response.body, {
+		status: response.status,
+		statusText: response.statusText,
+		headers
+	});
+};
+
+self.addEventListener('fetch', event => {
+	const request = event.request;
+	if (request.method !== 'GET') return;
+
+	const url = new URL(request.url);
+
+	if (request.mode === 'navigate' || url.origin === self.location.origin && request.mode === 'same-origin') {
+		event.respondWith((async () => {
+			try {
+				const response = await fetch(request);
+				if (isCacheable(response)) {
+					const copy = response.clone();
+					caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+				}
+				return response;
+			} catch {
+				const cached = await caches.match(request);
+				if (cached) return cached;
+				return new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+			}
+		})());
+		return;
+	}
+
+	event.respondWith((async () => {
+		const cached = await caches.match(request);
+		if (cached) {
+			try {
+				const fresh = await fetch(request);
+				if (isCacheable(fresh)) {
+					const copy = fresh.clone();
+					caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+				}
+			} catch {}
+			if (cached.type === 'basic' || cached.type === 'cors') return withLongTTL(cached);
+			return cached;
+		}
+		try {
+			const response = await fetch(request);
+			if (isCacheable(response)) {
+				const copy = response.clone();
+				caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+			}
+			return response;
+		} catch {
+			return new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+		}
+	})());
+});

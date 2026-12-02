@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="view-transition" content="same-origin">
+	<style>@view-transition { navigation: auto; }</style>
+
+	<meta name="description" content="Log in to Furzona Lite.">
+	<meta property="og:site_name" content="Furzona Lite">
+	<meta property="og:title" content="Log in — Furzona Lite">
+	<meta property="og:description" content="Log in to Furzona Lite.">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://iemand005.github.io/FurzonaWeb/login.html">
+	<meta property="og:image" content="https://iemand005.github.io/FurzonaWeb/assets/Logo.png">
+	<meta name="twitter:card" content="summary_large_image">
+
+	<title>Furzona Lite login</title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="manifest" href="manifest.json">
+
+	<script nomodule src="polyfill.js"></script>
+	<script nomodule src="fetch-polyfill.js"></script>
+	<script nomodule src="url-polyfill.js"></script>
+	<script nomodule src="hta-localstorage.js"></script>
+
+	<script src="scripts/furzona-core.js?v=faf4f5bee7" defer></script>
+
+
+	<script src="scripts/login.js?v=33e4367d2b" defer></script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+</head>
+<body>
+	<header>
+		<section>
+			<img src="assets/Logo.png" alt="Furzona logo" srcset="" id="nav-home">
+			<h1>Login</h1>
+		</section>
+		<section>
+			<button type="button" id="nav-search"><img src="assets/search.svg" alt="Search"></button>
+		</section>
+	</header>
+	<main>
+		<section class="card login-card">
+			<h1>Log in</h1>
+			<form id="login-form">
+				<label class="field" for="email-input">Email</label>
+				<input class="input" type="email" name="email" id="email-input" autocomplete="email" required>
+				<label class="field" for="password-input">Password</label>
+				<input class="input" type="password" name="password" id="password-input" autocomplete="current-password" required>
+<button type="submit" >Log in</button>
+			<button type="button" id="forgot-password-btn">Forgot password?</button>
+		</form>
+		</section>
+	</main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Post</title>
+	<meta name="view-transition" content="same-origin">
+	<style>@view-transition { navigation: auto; }</style>
+
+	<meta name="description" content="View a Furzona Lite post.">
+	<meta property="og:site_name" content="Furzona Lite">
+	<meta property="og:title" content="Post — Furzona Lite">
+	<meta property="og:description" content="View a Furzona Lite post.">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://iemand005.github.io/FurzonaWeb/post.html">
+	<meta property="og:image" content="https://iemand005.github.io/FurzonaWeb/assets/Logo.png">
+	<meta name="twitter:card" content="summary_large_image">
+
+	<link rel="stylesheet" href="style.css">
+	<link rel="manifest" href="manifest.json">
+
+	<script nomodule src="polyfill.js"></script>
+	<script nomodule src="fetch-polyfill.js"></script>
+	<script nomodule src="url-polyfill.js"></script>
+
+	<script src="scripts/furzona-core.js?v=faf4f5bee7" defer></script>
+	<script src="scripts/preload.js?v=0e63405fb1"></script>
+
+	<script src="scripts/post.js?v=6a9de883ce" defer></script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+</head>
+<body>
+	<header>
+		<section>
+			<img src="assets/Logo.png" alt="Furzona logo" srcset="" id="nav-home">
+			<h1>Post</h1>
+		</section>
+		<section>
+			<button type="button" id="nav-back"><img src="assets/arrow-left.svg" alt="Back"></button>
+			<button type="button" id="nav-forward"><img src="assets/arrow-right.svg" alt="Next"></button>
+			<button type="button" id="nav-search"><img src="assets/search.svg" alt="Search"></button>
+			<button type="button"><img src="assets/menu.svg" alt="Menu"></button>
+		</section>
+	</header>
+	<main>
+		<article class="post-card card" id="post-card">
+			<section class="profile" id="post-author">
+				<img class="pfp" id="post-author-pfp" alt="Author avatar" data-transition="avatar">
+				<p id="post-author-name" data-transition="name">Loading...</p>
+			</section>
+			<h2 id="post-title" data-transition="title">Loading...</h2>
+			<p id="post-meta" class="meta"></p>
+			<div id="post-media">
+				<img id="post-first-image" alt="Post media" data-transition="image" hidden>
+			</div>
+			<p id="post-text"></p>
+			<button type="button" id="post-edit-btn" hidden>Edit</button>
+			<form id="post-edit-form" hidden>
+				<label for="edit-title">Title</label>
+				<input class="input" type="text" id="edit-title" placeholder="Title" autocomplete="off">
+				<label for="edit-content">Content</label>
+				<textarea class="input" id="edit-content" rows="4" placeholder="Content"></textarea>
+				<p id="edit-status" class="meta" hidden></p>
+				<button type="submit">Update</button>
+				<button type="button" id="edit-cancel">Cancel</button>
+			</form>
+			<div id="post-actions"></div>
+			<div id="post-comments">
+				<h3>Comments</h3>
+				<form id="comment-form">
+					<input class="input" type="text" id="comment-input" placeholder="Write a comment…" autocomplete="off">
+					<button type="submit">Comment</button>
+				</form>
+				<div id="post-comment-list"></div>
+			</div>
+		</article>
+	</main>
+</body>
+</html>
