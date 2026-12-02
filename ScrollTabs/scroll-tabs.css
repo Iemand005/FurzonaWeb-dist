@@ -1,7 +1,7 @@
 
 .tab-scroller {
 	width: 100%;
-	height: 100%;
+	height: auto;
 
 	display: flex;
 	flex-direction: row;
@@ -20,7 +20,7 @@
 
 .tab-page {
 	width: 100%;
-	height: 100%;
+	height: auto;
 	flex: 0 0 100%;
 	scroll-snap-align: start;
 
@@ -37,38 +37,36 @@
 }
 
 .tab-header {
-	height: 40px;
 	width: 100%;
+	min-width: 0;
+	flex: 0 0 40px;
 	display: flex;
+	gap: 8px;
+	overflow-x: auto;
 }
 
 .tab-button {
-	height: 100%;
-	width: 100%;
-	/* background-color: blue; */
+	height: 40px;
+	flex: 1 0 auto;
+	background: #2d3240;
+	color: #f3f6fb;
 }
 
-@supports (animation-timeline: scroll()) {
-	.tab-scroller {
-		scroll-timeline: --nav-timeline inline;
-	}
+.tab-button.active {
+	background: #3a4154;
+	color: #f3f6fb;
+	border-color: rgba(255,255,255,.2);
+}
 
+@media (prefers-color-scheme: light) {
 	.tab-button {
-		animation: highlight-active linear both;
-		animation-timeline: --nav-timeline;
-		
-		animation-range: 
-		calc((var(--index) - 0.5) * 100% / var(--total-pages)) 
-		calc((var(--index) + 0.5) * 100% / var(--total-pages));
+		background: #e4e6eb;
+		color: #1c1e21;
 	}
 
 	.tab-button.active {
-		background: #eee;
-		color: #333;
-	}
-
-	@keyframes highlight-active {
-		0%, 100% { background: #eee; color: #333; }
-		30%, 70% { background: #0076ff; color: white; }
+		background: #d0d3da;
+		color: #1c1e21;
+		border-color: #b8bcc6;
 	}
 }

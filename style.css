@@ -386,6 +386,19 @@ input { flex: 1; }
 .profile-row > *:not(:first-child) { margin-left: 12px; }
 .profile-row .pfp { width: 48px; height: 48px; object-fit: cover; }
 
+.profile-user-list, .profile-post-list {
+	list-style: none;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+}
+.profile-user-list { display: flex; flex-direction: column; gap: 10px; }
+.profile-user-list > li { width: 100%; }
+.profile-list-item { padding: 14px; }
+.profile-user-list .profile .pfp { width: 48px; height: 48px; object-fit: cover; }
+.profile-post-list { display: flex; flex-direction: column; gap: 12px; }
+.profile-post-list > li { flex: 0 0 auto; width: 100%; max-width: 100%; margin: 0; }
+
 /* ============================================================
    Misc
    ============================================================ */

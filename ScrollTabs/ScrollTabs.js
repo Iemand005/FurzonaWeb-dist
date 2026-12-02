@@ -1,7 +1,5 @@
 
 
-var supportsCSSScrollTimeline = CSS.supports('animation-timeline', 'scroll()');
-
 /**
  * @param {HTMLElement} content
  * @param {string} id
@@ -10,10 +8,13 @@ function Tab(content, id) {
 	this.content = document.createElement("section");
 	this.content.className = "tab-page";
 	this.content.id = id;
+	this.content.setAttribute("role", "tabpanel");
 
 	if (content) this.content.appendChild(content);
 
 	this.button = null;
+	this.onActivate = null;
+	this.activated = false;
 }
 /** @param {boolean} asButton */
 Tab.prototype.createButton = function(asButton) {
@@ -25,6 +26,10 @@ Tab.prototype.createButton = function(asButton) {
 		button.href = "#" + this.content.id;
 	}
 	button.className = "tab-button";
+	if (asButton) {
+		button.type = "button";
+		button.setAttribute("role", "tab");
+	}
 
 	this.button = button;
 
@@ -42,7 +47,7 @@ Tab.prototype.setTitle = function(title) {
  */
 function TabScroller(parent, hasButtons) {
 
-	this.buttonHeader = hasButtons && document.createElement("div");
+	this.buttonHeader = hasButtons ? document.createElement("div") : null;
 
 	this.element = document.createElement("div");
 
@@ -55,65 +60,78 @@ function TabScroller(parent, hasButtons) {
 	if (hasButtons) {
 		this.container = document.createElement("div");
 		this.container.className = "tab-container";
-		this.container.appendChild(this.element);
-		if (!this.buttonHeader) return;
 		this.buttonHeader.className = "tab-header";
 		this.container.appendChild(this.buttonHeader);
+		this.container.appendChild(this.element);
+		this.buttonHeader.setAttribute("role", "tablist");
 	}
 
 	if (parent) parent.appendChild(this.container);
 
-	if (typeof window.CSS !== "undefined" || !CSS.supports("scroll-snap-type: x mandatory"))
-		this.setupScollHandler();
+	this.currentTab = -1;
+	this.setupScollHandler();
 }
 
 /**
  * @param {HTMLElement} content
  * @param {string} [title]
+ * @param {() => void} [onActivate]
  */
-TabScroller.prototype.addTab = function(content, title) {
-	var tab = new Tab(content, "tab-" + this.tabs.length);
+TabScroller.prototype.addTab = function(content, title, onActivate) {
+	var index = this.tabs.length;
+	var tab = new Tab(content, "tab-" + index);
+	tab.onActivate = onActivate || null;
+	if (this.buttonHeader) tab.content.setAttribute("aria-labelledby", "tab-button-" + index);
 	this.tabs.push(tab);
 	
 	this.element.appendChild(tab.content);
 	
 	if (this.buttonHeader) {
-		this.buttonHeader.appendChild(tab.createButton());
+		var button = tab.createButton(true);
+		button.id = "tab-button-" + index;
+		button.setAttribute("aria-controls", tab.content.id);
+		button.addEventListener("click", () => this.activateTab(index, true));
+		this.buttonHeader.appendChild(button);
 		if (title) tab.setTitle(title);
 	}
 
-	this.container.style.setProperty('--total-pages', this.tabs.length.toString());
+	if (this.tabs.length === 1) this.activateTab(0, false);
 };
 
 TabScroller.prototype.setupScollHandler = function() {
-	/** @type {number} */
-	var timer;
-
 	var self = this;
-	
 	this.element.addEventListener("scroll", function() {
-		clearTimeout(timer);
-		timer = setTimeout(function() {
-			var width = self.element.clientWidth / 2;
-			var index = Math.floor(self.element.scrollLeft / width);
+		if (!self.element.clientWidth || self.tabs.length === 0) return;
+		var index = Math.round(self.element.scrollLeft / self.element.clientWidth);
+		index = Math.max(0, Math.min(index, self.tabs.length - 1));
+		self.activateTab(index, false);
+	}, { passive: true });
+};
 
-			if (self.element.scrollLeft % width > width / 2) index++;
+/** @param {number} index @param {boolean} [scrollToTab] */
+TabScroller.prototype.activateTab = function(index, scrollToTab) {
+	var tab = this.tabs[index];
+	if (!tab) return;
 
-			var start = self.element.scrollLeft;
-			var end = index * width;
-			var duration = 300;
-			var time = performance.now();
-			/** @param {number} now */
-			function animate(now) {
-				var progress = Math.min((now - time) / duration, 1);
-				progress = 1 - Math.pow(1 - progress, 3);
+	var changed = this.currentTab !== index;
+	this.currentTab = index;
+	this.tabs.forEach(function(item, itemIndex) {
+		if (!item.button) return;
+		var active = itemIndex === index;
+		item.button.classList.toggle("active", active);
+		item.button.setAttribute("aria-selected", String(active));
+		item.button.tabIndex = active ? 0 : -1;
+	});
 
-				self.element.scrollLeft = start + (end - start) * progress;
+	if (scrollToTab) {
+		this.element.scrollTo({
+			left: index * this.element.clientWidth,
+			behavior: "smooth"
+		});
+	}
 
-				if (progress < 1) requestAnimationFrame(animate);
-			}
-
-			requestAnimationFrame(animate);
-		}, 150);
-	}, false);
+	if (changed && !tab.activated && typeof tab.onActivate === "function") {
+		tab.activated = true;
+		tab.onActivate();
+	}
 };

@@ -23,7 +23,7 @@
 	<script nomodule src="fetch-polyfill.js"></script>
 	<script nomodule src="url-polyfill.js"></script>
 
-	<script src="scripts/furzona-core.js?v=8d6ea3cf66" defer></script>
+	<script src="scripts/furzona-core.js?v=8a9066c1e8" defer></script>
 	<script src="scripts/preload.js?v=400e153731"></script>
 
 	<script>document.addEventListener("DOMContentLoaded",function(){(function(){let e=new URLSearchParams(window.location.search).get(`id`),t=document.getElementById(`post-author`),n=document.getElementById(`post-author-pfp`),r=document.getElementById(`post-author-name`),i=document.getElementById(`post-title`),a=document.getElementById(`post-meta`),o=document.getElementById(`post-media`),s=document.getElementById(`post-first-image`),c=document.getElementById(`post-text`),l=document.getElementById(`post-actions`),u=document.getElementById(`post-comment-list`),d=document.getElementById(`comment-form`),f=document.getElementById(`comment-input`),p=document.getElementById(`post-edit-btn`),m=document.getElementById(`post-edit-form`),h=document.getElementById(`edit-title`),g=document.getElementById(`edit-content`),_=document.getElementById(`edit-status`),v=document.getElementById(`edit-cancel`),y=null,b=null;function x(u){let d=u.u;y=d.id,b=u;let f=new Date(u.createdAt||u.updatedAt);if(i.textContent=u.t||`Untitled`,a.textContent=`ID: ${u.id} • ${f.toLocaleString()}`,c.textContent=[u.c,u.d].filter(Boolean).join(`
