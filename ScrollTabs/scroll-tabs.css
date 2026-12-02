@@ -9,6 +9,7 @@
 	scroll-snap-type: x mandatory; 
 	overflow-x: auto; 
 	overflow-y: hidden;
+	overscroll-behavior-y: auto;
 
 	scrollbar-width: none;
 	-ms-overflow-style: none;

@@ -60,7 +60,6 @@ html, body, * {
 	scrollbar-color: #2d3240 #16181D;
 	overscroll-behavior-x: auto;
 	overscroll-behavior-y: contain;
-	min-height: 100%;
 }
 *::-webkit-scrollbar { width: 20px; height: 20px; }
 *::-webkit-scrollbar-track { background: #16181D; }
@@ -303,6 +302,7 @@ input { flex: 1; }
 .settings-card .meta { margin-top: 12px; }
 .post-card { max-width: 900px; }
 .profile-card { overflow: hidden; }
+#profile-card { overflow: clip; overscroll-behavior-y: auto; }
 
 /* ============================================================
    Feed post cards
@@ -404,10 +404,29 @@ input { flex: 1; }
    ============================================================ */
 #search-empty { max-width: 640px; margin: 0 auto; text-align: center; }
 
+.tab-header {
+	padding: 0 12px
+}
+.tab-container {
+	margin-top: 20px;
+}
 .tab-control > form { justify-content: space-evenly; }
 .tab-control > form input { width: 100%; }
 .tab-control > .tab-contents { display: flex; width: 100%; overflow-x: scroll; }
 .tab-contents > li { width: 100%; flex: 0 0 auto; flex-shrink: 0; }
+.tab-scroller {
+	/* padding: 12px;
+	 */
+	 background-color: #1d212a;
+	 border-radius: 12px;
+}
+.tab-page {
+	padding: 12px;
+}
+.tab-button {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
 
 /* Spacing helper for gap-capable browsers */
 @supports (gap: 1px) {
