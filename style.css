@@ -296,6 +296,11 @@ input { flex: 1; }
 .post, .post-card, .profile-card { padding: 12px; }
 .login-card { max-width: 420px; padding: 24px; width: 100%; margin: auto; }
 .login-card h1 { margin: 0 0 16px; font-size: 1.6rem; }
+.settings-card { max-width: 640px; padding: 24px; width: 100%; margin: auto; }
+.settings-card h2 { margin: 0 0 16px; }
+.setting-toggle { display: flex; align-items: center; gap: 12px; font-weight: 600; cursor: pointer; }
+.setting-toggle input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: #8b7cff; }
+.settings-card .meta { margin-top: 12px; }
 .post-card { max-width: 900px; }
 .profile-card { overflow: hidden; }
 
