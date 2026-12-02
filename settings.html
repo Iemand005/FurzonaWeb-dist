@@ -11,7 +11,7 @@
 	<link rel="manifest" href="manifest.json">
 
 	<script nomodule src="hta-localstorage.js"></script>
-	<script src="scripts/furzona-core.js?v=8a9066c1e8" defer></script>
+	<script src="scripts/furzona-core.js?v=681645021e" defer></script>
 
 
 	<script>document.addEventListener("DOMContentLoaded",function(){(function(){let e=`furzona.cacheCdnImages`,t=document.getElementById(`cache-cdn-images`),n=document.getElementById(`settings-status`);if(t instanceof HTMLInputElement&&n instanceof HTMLElement){if(t.checked=localStorage.getItem(e)!==`false`,!(`serviceWorker`in navigator)||typeof MessageChannel!=`function`)t.disabled=!0,n.textContent=`Service worker image caching is unavailable in this browser.`;else{let r=t.checked,i=async()=>{let e;try{let t=await Promise.race([navigator.serviceWorker.ready,new Promise((t,n)=>{e=window.setTimeout(()=>n(/* @__PURE__ */ Error(`Service worker did not become ready.`)),1e4)})]);if(!t.active)throw Error(`No active service worker is available.`);return t.active}finally{window.clearTimeout(e)}},a=async e=>{let t=await i(),n=new MessageChannel;return new Promise((r,i)=>{let a=window.setTimeout(()=>{n.port1.close(),i(/* @__PURE__ */ Error(`The service worker did not confirm the setting.`))},5e3);n.port1.onmessage=e=>{window.clearTimeout(a),n.port1.close(),e.data?.ok?r():i(/* @__PURE__ */ Error(`The service worker could not save the setting.`))};try{t.postMessage({type:`SET_CDN_IMAGE_CACHE`,enabled:e},[n.port2])}catch(e){window.clearTimeout(a),n.port1.close(),i(e)}})},o=async i=>{let o=localStorage.getItem(e);t.disabled=!0,n.textContent=`Saving setting…`;try{localStorage.setItem(e,String(i)),await a(i),r=i,n.textContent=i?`CDN image caching is on.`:`CDN image caching is off.`}catch(i){o===null?localStorage.removeItem(e):localStorage.setItem(e,o),t.checked=r,n.textContent=`Could not update the image caching setting.`,console.error(`Failed to update CDN image caching setting:`,i)}finally{t.disabled=!1}};t.addEventListener(`change`,()=>{o(t.checked)}),o(t.checked)}}})();});</script>
@@ -19,6 +19,11 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+	<link rel="prefetch" href="./">
+	<link rel="prefetch" href="./posts.html">
+	<link rel="prefetch" href="./search.html">
+	<link rel="prefetch" href="./login.html">
+	<link rel="prefetch" href="./create-post.html">
 </head>
 <body>
 	<header>
