@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-cache-da69ebd5fc';
+const CACHE_NAME = 'app-cache-dc34f7c8c1';
 const MEDIA_CACHE_NAME = 'media-cache-v1';
 const MEDIA_SETTINGS_CACHE_NAME = 'media-settings-v1';
 const MEDIA_ORIGIN = 'https://content.furzona.app';

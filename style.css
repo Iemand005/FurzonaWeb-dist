@@ -259,7 +259,7 @@ main {
 main > * { flex: 1; width: 100%; }
 #error-container { position: absolute; }
 
-#posts-list, #search-results {
+#search-results, .post-list {
 	list-style: none;
 	display: flex;
 	flex-wrap: wrap;
@@ -268,7 +268,7 @@ main > * { flex: 1; width: 100%; }
 	margin: 0 auto;
 	padding: 0;
 }
-#posts-list > li { flex: 1 1 350px; max-width: 100rem; margin: 10px; cursor: pointer; }
+.post-list > li { flex: 1 1 350px; max-width: 100rem; margin: 10px; cursor: pointer; }
 #search-results > li { flex: 1 1 250px; max-width: 320px; margin: 10px; }
 #search-results .profile-row { flex: 1 1 auto; max-width: 640px; margin: 10px; }
 
@@ -386,18 +386,10 @@ input { flex: 1; }
 .profile-row > *:not(:first-child) { margin-left: 12px; }
 .profile-row .pfp { width: 48px; height: 48px; object-fit: cover; }
 
-.profile-user-list, .profile-post-list {
-	list-style: none;
-	width: 100%;
-	margin: 0;
-	padding: 0;
-}
 .profile-user-list { display: flex; flex-direction: column; gap: 10px; }
 .profile-user-list > li { width: 100%; }
 .profile-list-item { padding: 14px; }
 .profile-user-list .profile .pfp { width: 48px; height: 48px; object-fit: cover; }
-.profile-post-list { display: flex; flex-direction: column; gap: 12px; }
-.profile-post-list > li { flex: 0 0 auto; width: 100%; max-width: 100%; margin: 0; }
 
 /* ============================================================
    Misc
@@ -435,7 +427,7 @@ input { flex: 1; }
 	.profile-top { gap: 16px; }
 	.stats, .profile-row { gap: 12px; }
 	.comment .profile { gap: 8px; }
-	#posts-list, #search-results { gap: 20px; }
+	#search-results, .post-list { gap: 20px; }
 	header > section > *:not(:first-child),
 	.profile > *:not(:first-child),
 	.profile-top > *:not(:first-child),
@@ -446,12 +438,12 @@ input { flex: 1; }
 	.profile-row > *:not(:first-child),
 	.comment .profile > *:not(:first-child) { margin-left: 0; }
 	#login-form > *:not(:first-child), #new-post-form > *:not(:first-child) { margin-top: 0; }
-	#posts-list > li, #search-results > li, #search-results .profile-row, .stat { margin: 0; }
+	.post-list > li, #search-results > li, #search-results .profile-row, .stat { margin: 0; }
 	.stats { margin: 0; }
 }
 
 @media (max-width: 640px) {
 	main { padding-left: 12px; padding-right: 12px; }
-	#posts-list > li { max-width: none; flex-basis: 100%; }
+	.post-list > li { max-width: none; flex-basis: 100%; }
 	.profile-top { align-items: flex-start; }
 }
