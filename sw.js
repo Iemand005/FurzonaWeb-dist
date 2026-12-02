@@ -1,5 +1,6 @@
 const CACHE_NAME = 'app-cache-535576557a';
 const MEDIA_CACHE_NAME = 'media-cache-v1';
+const MEDIA_ORIGIN = 'https://content.furzona.app';
 const ASSETS = [
 	'./',
 	'./index.html',
@@ -81,6 +82,25 @@ self.addEventListener('fetch', event => {
 	if (request.method !== 'GET') return;
 
 	const url = new URL(request.url);
+
+	if (request.destination === 'image' && url.origin === MEDIA_ORIGIN) {
+		event.respondWith((async () => {
+			const cache = await caches.open(MEDIA_CACHE_NAME);
+			const cached = await cache.match(request);
+			if (cached) return cached;
+
+			const response = await fetch(request);
+			if (isCacheable(response)) {
+				try {
+					await cache.put(request, response.clone());
+				} catch (error) {
+					console.warn('Unable to cache CDN image:', error);
+				}
+			}
+			return response;
+		})());
+		return;
+	}
 
 	if (request.mode === 'navigate' || url.origin === self.location.origin && request.mode === 'same-origin') {
 		event.respondWith((async () => {
