@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="view-transition" content="same-origin">
@@ -19,17 +17,17 @@
 	<link rel="stylesheet" href="style.css">
 	<link rel="manifest" href="manifest.json">
 
-	<script nomodule src="polyfill.js"></script>
-	<script nomodule src="fetch-polyfill.js"></script>
-	<script nomodule src="url-polyfill.js"></script>
+	<script nomodule="" src="polyfill.js"></script>
+	<script nomodule="" src="fetch-polyfill.js"></script>
+	<script nomodule="" src="url-polyfill.js"></script>
 
-	<script src="scripts/furzona-core.js?v=c5709bb0dd" defer></script>
+	<script src="scripts/furzona-core.js?v=5173a5a87e" defer=""></script>
 
 	<script>document.addEventListener("DOMContentLoaded",function(){(function(){let e=document.getElementById(`new-post-form`),t=document.getElementById(`post-type`),n=document.getElementById(`post-title`),r=document.getElementById(`post-description`),i=document.getElementById(`post-media`),a=document.getElementById(`post-status`);furzona.isLoggedIn||(a.textContent=`Log in to create a post.`);let o=async e=>{let t=new FormData;return t.append(`file`,e),furzona.upload(t)},s=e=>{if(typeof e==`string`)return e;if(e&&typeof e==`object`){if(typeof e.path==`string`&&e.path)return e.path;if(typeof e.url==`string`&&e.url)return e.url;if(Array.isArray(e.files)&&typeof e.files[0]==`string`)return e.files[0];for(let t of[`file`,`media`,`image`,`src`,`result`]){let n=e[t];if(typeof n==`string`&&n)return n}}return null};e instanceof HTMLFormElement&&e.addEventListener(`submit`,async c=>{if(c.preventDefault(),!furzona.isLoggedIn){a.textContent=`Log in to create a post.`;return}let l=e.querySelector(`button[type="submit"]`);l.disabled=!0,a.textContent=`Posting…`;try{let e=Number(t.value),c=n.value.trim(),l=r.value.trim(),u=i.files?Array.from(i.files):[],d=e===0;if(d&&!c&&!l){a.textContent=`Text posts need a title or a description.`;return}if(!d&&!u.length&&!c&&!l){a.textContent=`Add media, a title, or a description.`;return}let f=[];for(let e of u){let t=await o(e),n=s(t);n?f.push(n):console.warn(`Upload returned an unrecognised shape:`,t)}let p={};c&&(p.title=c),l&&(p.content=l),f.length&&(p.media=f);let m=await furzona.createPost(e,p);a.textContent=`Posted!`,window.location.href=`post.html?id=`+encodeURIComponent(m.id)}catch(e){console.error(`Failed to create post:`,e),a.textContent=e.message||`Could not create post.`}finally{l.disabled=!1}})})();});</script>
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+	<link href="https://fonts.googleapis.com/css2?family=Varela+Round&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 	<link rel="prefetch" href="./">
 	<link rel="prefetch" href="./posts.html">
 	<link rel="prefetch" href="./search.html">
@@ -39,7 +37,7 @@
 <body>
 	<header>
 		<section>
-			<img src="assets/Logo.png" alt="Furzona logo" srcset="" id="nav-home">
+			<img src="assets/Logo.png" alt="Furzona logo" srcset="" id="nav-home" style="cursor: pointer;">
 			<h1>New Post</h1>
 		</section>
 		<section>
@@ -48,7 +46,7 @@
 			<button type="button" id="nav-search"><img src="assets/search.svg" alt="Search"></button>
 			<button type="button"><img src="assets/menu.svg" alt="Menu"></button>
 		</section>
-	</header>
+	<nav><button type="button" id="nav-home-button" title="Home"><img src="assets/icons/home.svg" alt="Home"></button><button type="button" id="nav-settings" title="Settings" aria-label="Settings"><img src="assets/menu.svg" alt="Settings"></button><a class="login-link" href="login.html">Log in</a></nav></header>
 	<main>
 		<section class="card login-card">
 			<h1>Create a post</h1>
@@ -66,12 +64,12 @@
 				<textarea class="input" id="post-description" rows="6" placeholder="What's this about?"></textarea>
 
 				<label class="field" for="post-media">Media (optional)</label>
-				<input class="input" type="file" id="post-media" accept="image/*" multiple>
+				<input class="input" type="file" id="post-media" accept="image/*" multiple="">
 
 				<p id="post-status" class="meta"></p>
 				<button type="submit">Post</button>
 			</form>
 		</section>
 	</main>
-</body>
-</html>
+
+</body></html>

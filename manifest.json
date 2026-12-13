@@ -26,11 +26,35 @@
 			"type": "image/png"
 		}
 	],
-	
 	"protocol_handlers": [
 		{
 			"protocol": "web+furzona",
 			"url": "/handle?uri=%s"
+		}
+	],
+	"id": "furzona",
+	"description": "Social media!",
+	"orientation": "any",
+	"lang": "en",
+	"dir": "ltr",
+	"categories": [
+		"entertainment",
+		"pets",
+		"photo",
+		"photo &amp; video",
+		"social",
+		"social networking"
+	],
+	"shortcuts": [
+		{
+			"name": "Home",
+			"url": "",
+			"description": "Home page"
+		},
+		{
+			"name": "Profile",
+			"url": "/profile",
+			"description": "My profile"
 		}
 	]
 }

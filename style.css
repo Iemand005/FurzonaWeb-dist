@@ -8,6 +8,7 @@ html, body {
 	margin: 0;
 	font-family: "Varela Round", sans-serif;
 	min-height: 100%;
+	height: 100%;
 }
 
 /* ============================================================
@@ -24,13 +25,13 @@ html, body {
 /* -------- Colors: dark (default) -------- */
 html, body { background-color: #16181D; }
 html, body, button, input, select, textarea { color: #f3f6fb; }
-
-button, a, .profile-row .pfp, .avatar { background: #2d3240; }
-button:disabled, button:disabled:hover { background: #22262f; color: #7a8094; }
-
-header, button, a, .stat, .banner, .avatar, .comment, input, textarea, .card, #post-comments {
-	border: 1px solid rgba(255,255,255,.08);
+body {
+	display: flex;
+    flex-direction: column;
 }
+
+button, a, .profile-row .pfp, .avatar { background: #2d3240; border: none; }
+button:disabled, button:disabled:hover { background: #22262f; color: #7a8094; }
 
 input, select, textarea, .comment, .stat { background: #161b22; }
 input::placeholder { color: #7a8094; }
@@ -164,7 +165,7 @@ button, a {
 	text-decoration: none;
 	transition: transform .2s ease, background .2s ease;
 }
-button:hover, a:hover { background: #3a4154; transform: translateY(-1px); }
+button:hover, a:hover { background: #3a4154; }
 button > *:not(:first-child), a > *:not(:first-child) { margin-left: 6px; }
 button:disabled { cursor: not-allowed; transform: none; }
 button:disabled:hover { transform: none; }
@@ -185,20 +186,10 @@ header {
 	justify-content: space-between;
 	align-items: center;
 	padding: 16px 24px;
-	background:
-		linear-gradient(to top, transparent 0, rgba(32,33,43,1) 60px),
-		rgba(32, 33, 43, 0.805);
+	background: rgba(32,33,43,1);
 	box-shadow: 0px 4px 16px 3px #000000b3;
-	position: sticky;
 	top: 0;
-	backdrop-filter: blur(10px);
-	border-top: none;
-	border-left: none;
-	border-right: none;
 	z-index: 100;
-	animation: reveal-border linear both;
-	animation-timeline: scroll(root block);
-	animation-range: 0 40px;
 }
 
 header img { display: none; }
@@ -207,6 +198,7 @@ header > section > *:not(:first-child) { margin-left: 10px; }
 header h1 { margin: 0; font-size: clamp(1.5rem, 2vw, 2.25rem); }
 header > nav { overflow-x: auto; display: flex; }
 header > nav > button { margin: 0 5px; }
+header button { background: none !important; }
 header button img { width: 16px; height: 16px; display: block; pointer-events: none; border-radius: 0; }
 
 header .profile-btn { width: 36px; height: 36px; padding: 0; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
@@ -248,13 +240,14 @@ header .profile-btn img { width: 100%; height: 100%; object-fit: cover; border-r
    ============================================================ */
 main {
 	box-shadow: inset 0 0 10px rgba(11,12,16,.9);
-	padding: 20px 18px 32px;
-	min-height: 100%;
+	/* padding: 20px 18px 32px; */
 	display: flex;
 	justify-content: center;
-	flex-direction: column;
-	align-items: center;
-	min-height: 100%;
+	overflow-y: auto;
+	flex: 1;
+	margin: auto;
+	/* align-items: center; */
+	width: 100%;
 }
 main > * { flex: 1; width: 100%; }
 #error-container { position: absolute; }
@@ -267,6 +260,7 @@ main > * { flex: 1; width: 100%; }
 	width: min(1200px, 100%);
 	margin: 0 auto;
 	padding: 0;
+	padding: 20px 18px 32px;
 }
 .post-list > li { flex: 1 1 350px; max-width: 100rem; margin: 10px; cursor: pointer; }
 #search-results > li { flex: 1 1 250px; max-width: 320px; margin: 10px; }
@@ -292,7 +286,7 @@ input { flex: 1; }
    Cards
    ============================================================ */
 .card { border-radius: 18px; }
-.post, .post-card, .profile-card { padding: 12px; }
+.post, .post-card { padding: 12px; margin: 20px; }
 .login-card { max-width: 420px; padding: 24px; width: 100%; margin: auto; }
 .login-card h1 { margin: 0 0 16px; font-size: 1.6rem; }
 .settings-card { max-width: 640px; padding: 24px; width: 100%; margin: auto; }
@@ -301,8 +295,9 @@ input { flex: 1; }
 .setting-toggle input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: #8b7cff; }
 .settings-card .meta { margin-top: 12px; }
 .post-card { max-width: 900px; }
-.profile-card { overflow: hidden; }
-#profile-card { overflow: clip; overscroll-behavior-y: auto; }
+.profile-card {overflow: hidden;border-radius: 0;width: 100%;flex: 1;}
+.profile-card > article { overflow: hidden; border-radius: 0;padding: 12px; }
+#profile-card { overflow-y: auto; overscroll-behavior-y: auto; }
 
 /* ============================================================
    Feed post cards
@@ -311,7 +306,7 @@ input { flex: 1; }
 .post h2 { margin: 12px 0 0; font-size: 1.15rem; line-height: 1.45; word-break: break-word; }
 .post .post-desc { margin: 8px 0 0; word-break: break-word; white-space: pre-wrap; font-size: 0.95rem; line-height: 1.45; flex-grow: 1; }
 
-.post img, .banner { display: block; width: 100%; height: 220px; object-fit: cover; transition: filter 100ms linear; }
+.post img, .banner {display: block;width: 100%;/* height: 220px; */object-fit: cover;transition: filter 100ms linear;border-radius: 0;}
 .post img:hover { filter: brightness(0.7); }
 .post .pfp, .avatar { width: 48px; height: 48px; object-fit: cover; }
 
@@ -330,7 +325,7 @@ input { flex: 1; }
 
 #post-media { margin-top: 16px; display: grid; gap: 12px; }
 #post-media img { width: 100%; background: #131721; }
-#profile-banner { background-color: gray; margin: -12px -12px 12px; }
+#profile-banner { background-color: gray; }
 
 #post-comments { margin-top: 24px; padding-top: 16px; }
 #post-comments h3 { margin: 0 0 12px; font-size: 1.1rem; }
@@ -440,10 +435,4 @@ input { flex: 1; }
 	#login-form > *:not(:first-child), #new-post-form > *:not(:first-child) { margin-top: 0; }
 	.post-list > li, #search-results > li, #search-results .profile-row, .stat { margin: 0; }
 	.stats { margin: 0; }
-}
-
-@media (max-width: 640px) {
-	main { padding-left: 12px; padding-right: 12px; }
-	.post-list > li { max-width: none; flex-basis: 100%; }
-	.profile-top { align-items: flex-start; }
 }

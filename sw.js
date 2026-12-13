@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-cache-dc34f7c8c1';
+const CACHE_NAME = 'app-cache-28925b89b0';
 const MEDIA_CACHE_NAME = 'media-cache-v1';
 const MEDIA_SETTINGS_CACHE_NAME = 'media-settings-v1';
 const MEDIA_ORIGIN = 'https://content.furzona.app';
@@ -17,7 +17,7 @@ const ASSETS = [
 	'./style.css',
 	'./manifest.json',
 	'./hta-localstorage.js',
-	'./scripts/furzona-core.js?v=c5709bb0dd',
+	'./scripts/furzona-core.js?v=5173a5a87e',
 	'./scripts/preload.js?v=400e153731',
 	'./ScrollTabs/ScrollTabs.js',
 	'./ScrollTabs/scroll-tabs.css',
@@ -26,6 +26,19 @@ const ASSETS = [
 	'./assets/heart-liked.svg',
 	'./assets/heart.svg',
 	'./assets/home.svg',
+	'./assets/icons/add.svg',
+	'./assets/icons/arrow_back.svg',
+	'./assets/icons/comment.svg',
+	'./assets/icons/delete.svg',
+	'./assets/icons/emoji_emotions.svg',
+	'./assets/icons/home.svg',
+	'./assets/icons/notifications.svg',
+	'./assets/icons/notifications_active.svg',
+	'./assets/icons/person.svg',
+	'./assets/icons/search.svg',
+	'./assets/icons/settings.svg',
+	'./assets/icons/text_snippet.svg',
+	'./assets/icons/thumb_up.svg',
 	'./assets/Logo-192.png',
 	'./assets/Logo.png',
 	'./assets/menu.svg',

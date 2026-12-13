@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="view-transition" content="same-origin">
@@ -14,26 +12,26 @@
 	<meta property="og:url" content="https://iemand005.github.io/FurzonaWeb/">
 	<meta property="og:image" content="https://iemand005.github.io/FurzonaWeb/assets/Logo.png">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="google-site-verification" content="CnE4622NqYOZ8z3uVAD5SjyaIhog9wl_aMoTEDQ44UU" />
+	<meta name="google-site-verification" content="CnE4622NqYOZ8z3uVAD5SjyaIhog9wl_aMoTEDQ44UU">
 
 	<title>Furzona Lite - Home</title>
 	<link rel="stylesheet" href="style.css">
 	<link rel="manifest" href="manifest.json">
 
-	<script nomodule src="polyfill.js"></script>
-	<script nomodule src="fetch-polyfill.js"></script>
-	<script nomodule src="url-polyfill.js"></script>
-	<script nomodule src="hta-localstorage.js"></script>
+	<script nomodule="" src="polyfill.js"></script>
+	<script nomodule="" src="fetch-polyfill.js"></script>
+	<script nomodule="" src="url-polyfill.js"></script>
+	<script nomodule="" src="hta-localstorage.js"></script>
 
 
-	<script src="scripts/furzona-core.js?v=c5709bb0dd" defer></script>
+	<script src="scripts/furzona-core.js?v=5173a5a87e" defer=""></script>
 
 
 	<script>document.addEventListener("DOMContentLoaded",function(){(function(){let e=document.getElementById(`posts-list`);if(e instanceof HTMLUListElement){let t=new FurzonaPostListView({list:e,loadPosts:e=>furzona.getPosts(e),persistKey:`furzona-feed-v1`,restoreOnBack:!0,emptyText:`No posts yet.`});window.feed=t,t.start()}})();});</script>
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+	<link href="https://fonts.googleapis.com/css2?family=Varela+Round&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 	<link rel="prefetch" href="./posts.html">
 	<link rel="prefetch" href="./search.html">
 	<link rel="prefetch" href="./login.html">
@@ -43,14 +41,14 @@
 <body>
 	<header>
 		<section>
-			<img src="assets/Logo.png" alt="Furzona logo" srcset="" id="nav-home">
+			<img src="assets/Logo.png" alt="Furzona logo" srcset="" id="nav-home" style="cursor: pointer;">
 			<h1>Home</h1>
 		</section>
 		<nav>
-			<button type="button" id="nav-back"><img src="assets/arrow-left.svg" alt="Back"></button>
+			<button type="button" id="nav-back"><img src="assets/icons/arrow_back.svg" alt="Back"></button>
 			<button type="button" id="nav-forward"><img src="assets/arrow-right.svg" alt="Next"></button>
-			<button type="button" id="nav-search"><img src="assets/search.svg" alt="Search"></button>
-		</nav>
+			<button type="button" id="nav-search"><img src="assets/icons/search.svg" alt="Search"></button>
+		<button type="button" id="nav-home-button" title="Home"><img src="assets/icons/home.svg" alt="Home"></button><button type="button" id="nav-settings" title="Settings" aria-label="Settings"><img src="assets/menu.svg" alt="Settings"></button><button type="button" id="nav-new-post" title="New post"><span style="font-size: 18px; line-height: 1;">+</span></button><a class="login-link" href="login.html">Log in</a></nav>
 	</header>
 	<main>
 
@@ -60,5 +58,5 @@
 			
 		</ul>
 	</main>
-</body>
-</html>
+
+</body></html>
