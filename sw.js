@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-cache-eacd6906c5';
+const CACHE_NAME = 'app-cache-5625a05d0d';
 const MEDIA_CACHE_NAME = 'media-cache-v1';
 const MEDIA_SETTINGS_CACHE_NAME = 'media-settings-v1';
 const MEDIA_ORIGIN = 'https://content.furzona.app';
@@ -17,7 +17,7 @@ const ASSETS = [
 	'./style.css',
 	'./manifest.json',
 	'./hta-localstorage.js',
-	'./scripts/furzona-core.js?v=312486493d',
+	'./scripts/furzona-core.js?v=d96960b09d',
 	'./scripts/preload.js?v=400e153731',
 	'./ScrollTabs/ScrollTabs.js',
 	'./ScrollTabs/scroll-tabs.css',
