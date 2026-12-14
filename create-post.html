@@ -21,8 +21,7 @@
 	<script nomodule="" src="fetch-polyfill.js"></script>
 	<script nomodule="" src="url-polyfill.js"></script>
 
-	<script src="scripts/furzona-core.js?v=5173a5a87e" defer=""></script>
-
+	<script src="scripts/furzona-core.js?v=0114b3fc84" defer=""></script>
 	<script>document.addEventListener("DOMContentLoaded",function(){(function(){let e=document.getElementById(`new-post-form`),t=document.getElementById(`post-type`),n=document.getElementById(`post-title`),r=document.getElementById(`post-description`),i=document.getElementById(`post-media`),a=document.getElementById(`post-status`);furzona.isLoggedIn||(a.textContent=`Log in to create a post.`);let o=async e=>{let t=new FormData;return t.append(`file`,e),furzona.upload(t)},s=e=>{if(typeof e==`string`)return e;if(e&&typeof e==`object`){if(typeof e.path==`string`&&e.path)return e.path;if(typeof e.url==`string`&&e.url)return e.url;if(Array.isArray(e.files)&&typeof e.files[0]==`string`)return e.files[0];for(let t of[`file`,`media`,`image`,`src`,`result`]){let n=e[t];if(typeof n==`string`&&n)return n}}return null};e instanceof HTMLFormElement&&e.addEventListener(`submit`,async c=>{if(c.preventDefault(),!furzona.isLoggedIn){a.textContent=`Log in to create a post.`;return}let l=e.querySelector(`button[type="submit"]`);l.disabled=!0,a.textContent=`Posting…`;try{let e=Number(t.value),c=n.value.trim(),l=r.value.trim(),u=i.files?Array.from(i.files):[],d=e===0;if(d&&!c&&!l){a.textContent=`Text posts need a title or a description.`;return}if(!d&&!u.length&&!c&&!l){a.textContent=`Add media, a title, or a description.`;return}let f=[];for(let e of u){let t=await o(e),n=s(t);n?f.push(n):console.warn(`Upload returned an unrecognised shape:`,t)}let p={};c&&(p.title=c),l&&(p.content=l),f.length&&(p.media=f);let m=await furzona.createPost(e,p);a.textContent=`Posted!`,window.location.href=`post.html?id=`+encodeURIComponent(m.id)}catch(e){console.error(`Failed to create post:`,e),a.textContent=e.message||`Could not create post.`}finally{l.disabled=!1}})})();});</script>
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,12 +40,12 @@
 			<h1>New Post</h1>
 		</section>
 		<section>
-			<button type="button" id="nav-back"><img src="assets/arrow-left.svg" alt="Back"></button>
-			<button type="button" id="nav-forward"><img src="assets/arrow-right.svg" alt="Next"></button>
+			<button type="button" id="nav-back" aria-label="Back"></button>
+			<button type="button" id="nav-forward" aria-label="Forward"></button>
 			<button type="button" id="nav-search"><img src="assets/search.svg" alt="Search"></button>
-			<button type="button"><img src="assets/menu.svg" alt="Menu"></button>
+			<button type="button" id="nav-settings" title="Settings" aria-label="Settings"></button>
 		</section>
-	<nav><button type="button" id="nav-home-button" title="Home"><img src="assets/icons/home.svg" alt="Home"></button><button type="button" id="nav-settings" title="Settings" aria-label="Settings"><img src="assets/menu.svg" alt="Settings"></button><a class="login-link" href="login.html">Log in</a></nav></header>
+	<nav><button type="button" id="nav-home-button" title="Home" aria-label="Home"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="ui-icon" data-icon="home" aria-hidden="true" focusable="false"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg></button><a class="login-link" href="login.html">Log in</a></nav></header>
 	<main>
 		<section class="card login-card">
 			<h1>Create a post</h1>
