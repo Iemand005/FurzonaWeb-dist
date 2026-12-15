@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Post</title>
@@ -19,13 +17,14 @@
 	<link rel="stylesheet" href="style.css">
 	<link rel="manifest" href="manifest.json">
 
-	<script nomodule src="polyfill.js"></script>
-	<script nomodule src="fetch-polyfill.js"></script>
-	<script nomodule src="url-polyfill.js"></script>
+	<script nomodule="" src="polyfill.js"></script>
+	<script nomodule="" src="fetch-polyfill.js"></script>
+	<script nomodule="" src="url-polyfill.js"></script>
 
-	<script src="scripts/furzona-core.js?v=c5709bb0dd" defer></script>
+	<script src="scripts/furzona-core.js?v=c9bb68551f" defer=""></script>
+	<script src="scripts/ui/UI.js" defer=""></script>
+
 	<script src="scripts/preload.js?v=400e153731"></script>
-
 	<script>document.addEventListener("DOMContentLoaded",function(){(function(){let e=new URLSearchParams(window.location.search).get(`id`),t=document.getElementById(`post-author`),n=document.getElementById(`post-author-pfp`),r=document.getElementById(`post-author-name`),i=document.getElementById(`post-title`),a=document.getElementById(`post-meta`),o=document.getElementById(`post-media`),s=document.getElementById(`post-first-image`),c=document.getElementById(`post-text`),l=document.getElementById(`post-actions`),u=document.getElementById(`post-comment-list`),d=document.getElementById(`comment-form`),f=document.getElementById(`comment-input`),p=document.getElementById(`post-edit-btn`),m=document.getElementById(`post-edit-form`),h=document.getElementById(`edit-title`),g=document.getElementById(`edit-content`),_=document.getElementById(`edit-status`),v=document.getElementById(`edit-cancel`),y=null,b=null;function x(u){let d=u.u;y=d.id,b=u;let f=new Date(u.createdAt||u.updatedAt);if(i.textContent=u.t||`Untitled`,a.textContent=`ID: ${u.id} • ${f.toLocaleString()}`,c.textContent=[u.c,u.d].filter(Boolean).join(`
 
 `),n.src=furzona.getProfilePictureUrl(d),n.alt=d.username,r.textContent=d.username,t.style.cursor=`pointer`,t.onclick=()=>{window.openProfile(d)},l&&l.appendChild(createLikeButton(u,{liked:!!u.z})),p){let e=furzona.user;(d.o||e&&d.id===e.id)&&furzona.isLoggedIn&&(p.hidden=!1)}u.m&&u.m.length>0&&u.m.forEach((e,t)=>{if(t===0)s.src=furzona.getMediaUrl(e),s.alt=u.t||d.username||`Post media`,s.hidden=!1;else{let t=document.createElement(`img`);t.src=furzona.getMediaUrl(e),t.alt=u.t||d.username||`Post media`,t.loading=`lazy`,o.appendChild(t)}}),window.registerVT({avatar:[n,y],name:[r,y],title:[i,e],image:[s&&!s.hidden?s:null,e]})}function S(e){let t=document.createElement(`div`);t.className=`comment`;let n=document.createElement(`section`);n.className=`profile`;let r=document.createElement(`img`);r.className=`pfp`,r.src=furzona.getProfilePictureUrl(e.u),r.alt=e.u.username;let i=document.createElement(`p`);i.textContent=e.u.username,n.appendChild(r),n.appendChild(i),n.style.cursor=`pointer`,n.onclick=()=>{window.openProfile(e.u)},t.appendChild(n);let a=document.createElement(`p`);a.className=`comment-text`,a.textContent=e.c||``,t.appendChild(a);let o=document.createElement(`p`);o.className=`meta`;let s=new Date(e.createdAt||e.updatedAt),c=[];return e.l&&c.push(`${e.l} likes`),e.s&&c.push(`${e.s} replies`),c.push(s.toLocaleString()),o.textContent=c.join(` • `),t.appendChild(o),t.appendChild(createLikeButton(e,{liked:!!e.d,onLike:()=>furzona.likeComment(e.id),onUnlike:()=>furzona.unlikeComment(e.id)})),t}let C=null;function w(e){u&&(!e||e.length===0?(C=document.createElement(`p`),C.className=`meta`,C.textContent=`No comments yet.`,u.appendChild(C)):e.forEach(e=>{u.appendChild(S(e))}))}function T(e){u&&(C&&=(C.remove(),null),u.prepend(S(e)))}e?(furzona.getPost(e).then(x).catch(e=>{console.error(`Failed to load post:`,e),c.textContent=`Could not load post.`}),furzona.getComments(e).then(w).catch(e=>{console.error(`Failed to load comments:`,e)})):(console.error(`No post id provided in the URL.`),c.textContent=`No post id provided.`),d&&f&&e&&(furzona.isLoggedIn?d.addEventListener(`submit`,async t=>{t.preventDefault();let n=f.value.trim();if(!n)return;let r=d.querySelector(`button[type="submit"]`);r.disabled=!0;try{let t=await furzona.createComment(e,n);f.value=``,t&&T(t)}catch(e){console.error(`Failed to post comment:`,e)}finally{r.disabled=!1}}):(f.disabled=!0,f.placeholder=`Log in to comment`));function E(e){b=e,i.textContent=e.t||`Untitled`,c.textContent=[e.c,e.d].filter(Boolean).join(`
@@ -33,8 +32,8 @@
 `);let t=new Date(e.updatedAt||e.createdAt);a.textContent=`ID: ${e.id} • ${t.toLocaleString()}`}let D=e=>{_&&(_.textContent=e,_.hidden=!e)},O=()=>{b&&m&&(h.value=b.t||``,g.value=b.c||``,D(``),p.hidden=!0,m.hidden=!1)},k=()=>{m&&(m.hidden=!0,D(``),p&&(p.hidden=!1))};p&&m&&e&&(p.addEventListener(`click`,O),v&&v.addEventListener(`click`,k),m.addEventListener(`submit`,async t=>{if(t.preventDefault(),!b)return;let n=m.querySelector(`button[type="submit"]`);n.disabled=!0,D(`Updating…`);try{let t={type:b.y,title:h.value.trim(),text:g.value.trim()},n=await furzona.updatePost(e,t);n&&typeof n==`object`&&n.id?E({...b,...n}):E({...b,t:t.title,c:t.text}),k()}catch(e){console.error(`Failed to update post:`,e),D(e.message||`Could not update post.`)}finally{n.disabled=!1}}))})();});</script>
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+	<link href="https://fonts.googleapis.com/css2?family=Varela+Round&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 	<link rel="prefetch" href="./">
 	<link rel="prefetch" href="./posts.html">
 	<link rel="prefetch" href="./search.html">
@@ -43,18 +42,7 @@
 	<link rel="prefetch" href="./settings.html">
 </head>
 <body>
-	<header>
-		<section>
-			<img src="assets/Logo.png" alt="Furzona logo" srcset="" id="nav-home">
-			<h1>Post</h1>
-		</section>
-		<section>
-			<button type="button" id="nav-back"><img src="assets/arrow-left.svg" alt="Back"></button>
-			<button type="button" id="nav-forward"><img src="assets/arrow-right.svg" alt="Next"></button>
-			<button type="button" id="nav-search"><img src="assets/search.svg" alt="Search"></button>
-			<button type="button"><img src="assets/menu.svg" alt="Menu"></button>
-		</section>
-	</header>
+	<header data-baked="build" data-baked-by="FurzonaUIBuilder.buildHeader"><section><img src="assets/Logo.png" alt="Furzona logo" id="nav-home"><h1>Post</h1></section><nav><button type="button" id="nav-back" title="Back" aria-label="Back"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="ui-icon" data-icon="arrow_back" aria-hidden="true" focusable="false"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg></button><button type="button" id="nav-forward" title="Forward" aria-label="Forward"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="ui-icon" data-icon="arrow_forward" aria-hidden="true" focusable="false"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></svg></button><button type="button" id="nav-search" title="Search" aria-label="Search"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="ui-icon" data-icon="search" aria-hidden="true" focusable="false"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg></button><button type="button" id="nav-settings" title="Settings" aria-label="Settings"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="ui-icon" data-icon="settings" aria-hidden="true" focusable="false"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"></path></svg></button></nav></header>
 	<main>
 		<article class="post-card card" id="post-card">
 			<section class="profile" id="post-author">
@@ -64,16 +52,16 @@
 			<h2 id="post-title" data-transition="title">Loading...</h2>
 			<p id="post-meta" class="meta"></p>
 			<div id="post-media">
-				<img id="post-first-image" alt="Post media" data-transition="image" hidden>
+				<img id="post-first-image" alt="Post media" data-transition="image" hidden="">
 			</div>
 			<p id="post-text"></p>
-			<button type="button" id="post-edit-btn" hidden>Edit</button>
-			<form id="post-edit-form" hidden>
+			<button type="button" id="post-edit-btn" hidden="">Edit</button>
+			<form id="post-edit-form" hidden="">
 				<label for="edit-title">Title</label>
 				<input class="input" type="text" id="edit-title" placeholder="Title" autocomplete="off">
 				<label for="edit-content">Content</label>
 				<textarea class="input" id="edit-content" rows="4" placeholder="Content"></textarea>
-				<p id="edit-status" class="meta" hidden></p>
+				<p id="edit-status" class="meta" hidden=""></p>
 				<button type="submit">Update</button>
 				<button type="button" id="edit-cancel">Cancel</button>
 			</form>
@@ -88,5 +76,5 @@
 			</div>
 		</article>
 	</main>
-</body>
-</html>
+
+</body></html>

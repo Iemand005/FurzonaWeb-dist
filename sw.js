@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-cache-dc34f7c8c1';
+const CACHE_NAME = 'app-cache-832190b6f9';
 const MEDIA_CACHE_NAME = 'media-cache-v1';
 const MEDIA_SETTINGS_CACHE_NAME = 'media-settings-v1';
 const MEDIA_ORIGIN = 'https://content.furzona.app';
@@ -17,20 +17,13 @@ const ASSETS = [
 	'./style.css',
 	'./manifest.json',
 	'./hta-localstorage.js',
-	'./scripts/furzona-core.js?v=c5709bb0dd',
+	'./scripts/furzona-core.js?v=c9bb68551f',
 	'./scripts/preload.js?v=400e153731',
 	'./ScrollTabs/ScrollTabs.js',
 	'./ScrollTabs/scroll-tabs.css',
-	'./assets/arrow-left.svg',
-	'./assets/arrow-right.svg',
-	'./assets/heart-liked.svg',
-	'./assets/heart.svg',
-	'./assets/home.svg',
 	'./assets/Logo-192.png',
 	'./assets/Logo.png',
-	'./assets/menu.svg',
-	'./assets/profile_default.png',
-	'./assets/search.svg'
+	'./assets/profile_default.png'
 ];
 
 const LONG_TTL = 'public, max-age=31536000, immutable';
